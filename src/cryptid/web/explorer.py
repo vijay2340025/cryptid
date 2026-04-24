@@ -1,13 +1,17 @@
-from fastapi import APIRouter, Body
+from logging import Logger
+
+from fastapi import APIRouter, Body, Depends
 
 import cryptid.service.explorer as service
+from cryptid.config.log_func import log_dep
 from cryptid.model.explorer import Explorer
 
 router = APIRouter(prefix="/explorer")
 
 
 @router.get(path="/")
-def get_all():
+def get_all(log: Logger = Depends(lambda: log_dep(__name__))) -> list[Explorer]:
+    log.info("Get all explorers")
     return service.get_all()
 
 
