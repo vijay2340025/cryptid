@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+
 from cryptid.web import explorer
 
 app = FastAPI()

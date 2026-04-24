@@ -1,6 +1,8 @@
-from cryptid.model.explorer import Explorer
-import cryptid.service.explorer as service
 from pytest import fixture
+
+import cryptid.service.explorer as service
+from cryptid.model.explorer import Explorer
+
 
 @fixture
 def explorer() -> Explorer:
