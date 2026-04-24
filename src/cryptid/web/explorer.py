@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Body
-import cryptid.fake.explorer as service
+import cryptid.service.explorer as service
 from cryptid.model.explorer import Explorer
 
 router = APIRouter(prefix="/explorer")
@@ -18,15 +18,15 @@ def find_by_name(name: str) -> Explorer:
 def create(explorer: Explorer = Body(embed=True)) -> Explorer:
     return service.create(explorer)
 
-@router.put(path="/")
+@router.patch(path="/")
 def update(explorer: Explorer = Body(embed=True)) -> Explorer:
     return service.modify(explorer)
 
 @router.delete(path="/")
 def delete(explorer: Explorer = Body(embed=True)) -> Explorer:
-    return service.modify(explorer)
+    return service.delete(explorer)
 
-@router.patch(path="/")
-def update(explorer: Explorer = Body(embed=True)) -> Explorer:
+@router.put(path="/")
+def replace(explorer: Explorer = Body(embed=True)) -> Explorer:
     return service.replace(explorer)
 
