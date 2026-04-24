@@ -3,10 +3,13 @@ from logging import Logger
 from fastapi import APIRouter, Body, Depends
 
 import cryptid.service.explorer as service
+from cryptid.auth.basic import auth_user
 from cryptid.config.log_func import log_dep
 from cryptid.model.explorer import Explorer
 
-router = APIRouter(prefix="/explorer")
+router = APIRouter(
+    prefix="/explorer", tags=["Explorer"], dependencies=[Depends(auth_user)]
+)
 
 
 @router.get(path="/")
